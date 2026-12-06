@@ -1,0 +1,26 @@
+{
+  "analysis": "Retrospective MS3 robustness checks",
+  "model_sha256": "ce7ee4d3e16c6f3a07daa9bd8f3513923ae6389213f9585688597ddae8ac39dc",
+  "held_out_forecasts_sha256": "b66d483891a4f445c4502ead7ec2700b78b455ed3eb0e982997ce088a3d98852",
+  "matched_budget": "Per station, the observed accuracy-network false-positive count on the test year. Strict thresholds with ties stay at or below the budget.",
+  "bootstrap": {
+    "days": 7,
+    "seed": 402,
+    "replicates": 1000,
+    "mae_relative_allowance": 0.05,
+    "max_fpr_cap": 0.1
+  },
+  "seasonal_policy": {
+    "selected": "unpooled",
+    "prior_non_event_hours": 0,
+    "calibration": [
+      "2014-03-01",
+      "2015-03-01"
+    ],
+    "selection": [
+      "2015-03-01",
+      "2016-03-01"
+    ],
+    "objective": "Minimize the largest winter FPR excess over 10% across both networks, then favor higher lowest winter recall and stronger pooling."
+  }
+}

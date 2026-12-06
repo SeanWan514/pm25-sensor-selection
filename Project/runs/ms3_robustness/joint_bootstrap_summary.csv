@@ -1,0 +1,5 @@
+criterion,replicates_met,valid_replicates,requested_replicates,fraction
+min_recall_improves,973,1000,1000,0.973
+mae_within_allowance,1000,1000,1000,1.0
+max_fpr_within_cap,426,1000,1000,0.426
+all_three,414,1000,1000,0.414

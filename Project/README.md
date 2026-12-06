@@ -13,9 +13,10 @@ cd Project
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python src/milestone3.py
+.venv/bin/python src/ms3_robustness.py
 ```
 
-The command reads the included UCI station archive, rebuilds the hourly data, tunes ridge regression on the fitting year, selects the networks, and evaluates the frozen choices on March 2016–February 2017. It prints the annual comparison and writes the result CSVs and hourly forecasts to `runs/final_test/`. CSV rates are fractions. The report and terminal display them as percentages.
+The first command reads the included UCI station archive, rebuilds the hourly data, tunes ridge regression on the fitting year, selects the networks, and evaluates the frozen choices on March 2016–February 2017. It prints the annual comparison and writes the result CSVs and hourly forecasts to `runs/final_test/`. CSV rates are fractions. The report and terminal display them as percentages.
 
 | Stage | Code | Outputs |
 | --- | --- | --- |
@@ -35,6 +36,8 @@ The command reads the included UCI station archive, rebuilds the hourly data, tu
 | Table 6, Shunyi episodes and warnings | [shunyi_paired_counts.csv](runs/final_test/shunyi_paired_counts.csv) and [shunyi_episodes.csv](runs/final_test/shunyi_episodes.csv) |
 
 The [test protocol](runs/final_test/test_protocol.json) records the frozen choices and evaluation period. [selected_forecasts.csv.gz](runs/final_test/selected_forecasts.csv.gz) contains origins, targets, predictions, observations, and warning decisions for the two selected networks.
+
+The second command runs the matched false-alarm, joint bootstrap, and seasonal calibration checks. The [robustness supplement](runs/ms3_robustness/) contains the complete station tables, paired draws, and selected cutoffs behind the report appendices.
 
 ## Compile the MS3 report
 

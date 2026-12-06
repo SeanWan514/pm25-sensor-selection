@@ -1,0 +1,13 @@
+measure,eligible,accuracy,reliability,both,accuracy_only,reliability_only,neither,policy
+event_hours,722,587,611,577,10,34,101,annual
+non_event_hours,7706,597,667,499,98,168,6941,annual
+exact_onsets,78,32,36,30,2,6,40,annual
+episodes_warned_in_advance,78,46,52,46,0,6,26,annual
+event_hours,722,587,602,576,11,26,109,matched
+non_event_hours,7706,597,597,468,129,129,6980,matched
+exact_onsets,78,32,34,30,2,4,42,matched
+episodes_warned_in_advance,78,46,51,46,0,5,27,matched
+event_hours,722,586,609,577,9,32,104,seasonal
+non_event_hours,7706,610,660,495,115,165,6931,seasonal
+exact_onsets,78,32,35,30,2,5,41,seasonal
+episodes_warned_in_advance,78,46,51,46,0,5,27,seasonal

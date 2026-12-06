@@ -1,0 +1,14 @@
+{
+  "horizon_hours": 6,
+  "lags_hours": [0, 1, 3, 6, 12, 24],
+  "fitting": ["2013-03-01", "2014-03-01"],
+  "calibration": ["2014-03-01", "2015-03-01"],
+  "selection": ["2015-03-01", "2016-03-01"],
+  "test": ["2016-03-01", "2017-03-01"],
+  "event_quantile": 0.9,
+  "warning_fpr_cap": 0.1,
+  "mae_allowance": 0.05,
+  "random_seed": 402,
+  "smoke_alpha": 1.0,
+  "random_triples_count": 20
+}

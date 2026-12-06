@@ -1,0 +1,43 @@
+{
+  "scope": "Fitting block only, 2013-03-01 through 2014-02-28; full archive used for structural and availability audits only",
+  "fit_station_hours": 105120,
+  "fit_pm25_observed": 103367,
+  "fit_pm25_missing": 1753,
+  "pm25": {
+    "count": 103367.0,
+    "mean": 86.66291466328713,
+    "std": 81.80114838927278,
+    "min": 2.0,
+    "25%": 25.0,
+    "50%": 63.0,
+    "75%": 122.0,
+    "90%": 196.0,
+    "95%": 250.0,
+    "99%": 370.0,
+    "max": 844.0
+  },
+  "iqr_upper_fence": 267.5,
+  "iqr_upper_count": 4058,
+  "iqr_upper_percent": 3.9258177174533455,
+  "station_correlation_min": 0.7578402520749831,
+  "station_correlation_median": 0.8776368747037774,
+  "station_correlation_max": 0.9661393754386796,
+  "pm25_wind_pearson": -0.24166200891260706,
+  "pm25_pm10_pearson": 0.8775308202494865,
+  "pm25_greater_than_pm10_paired_count": 18923,
+  "pm25_pm10_paired_count": 103256,
+  "monthly_medians": {
+    "2013-03": 85.0,
+    "2013-04": 50.0,
+    "2013-05": 69.0,
+    "2013-06": 91.0,
+    "2013-07": 52.0,
+    "2013-08": 47.0,
+    "2013-09": 61.0,
+    "2013-10": 60.0,
+    "2013-11": 42.0,
+    "2013-12": 46.0,
+    "2014-01": 76.0,
+    "2014-02": 119.0
+  }
+}

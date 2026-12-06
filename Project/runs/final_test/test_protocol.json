@@ -1,0 +1,27 @@
+{
+  "roles": {
+    "accuracy": "Dingling+Dongsi+Gucheng",
+    "reliability": "Dongsi+Gucheng+Shunyi",
+    "unconstrained": "Dingling+Dongsi+Gucheng",
+    "all_12": "all_12",
+    "climatology": "climatology"
+  },
+  "choices": {
+    "unconstrained": "Dingling+Dongsi+Gucheng",
+    "accuracy": "Dingling+Dongsi+Gucheng",
+    "reliability": "Dongsi+Gucheng+Shunyi",
+    "feasible_count": 217,
+    "within_allowance_count": 61
+  },
+  "test_start": "2016-03-01 06:00:00",
+  "test_end": "2017-02-28 23:00:00",
+  "test_origins": 8754,
+  "seasons_assigned_by": "target timestamp",
+  "bootstrap_days": [
+    7,
+    1,
+    14
+  ],
+  "bootstrap_replicates": 1000,
+  "model_sha256": "ce7ee4d3e16c6f3a07daa9bd8f3513923ae6389213f9585688597ddae8ac39dc"
+}

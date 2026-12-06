@@ -1,0 +1,16 @@
+{
+  "python": "3.12.2",
+  "python_executable": "/Users/christine/Desktop/Beijing_PM25_Milestone3/.venv/bin/python",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "virtual_environment_active": true,
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "joblib": "1.5.3"
+  },
+  "gpu_required": false
+}

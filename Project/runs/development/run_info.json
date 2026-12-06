@@ -1,0 +1,33 @@
+{
+  "python": "3.12.2",
+  "platform": "Darwin arm64",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "seaborn": "0.13.2",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "elapsed_seconds": 27.741900583263487,
+  "blas_threads": 1,
+  "candidate_fits": 2640,
+  "all_station_reference_fits": 12,
+  "fold_equivalence_checks": [
+    {
+      "fold": 1,
+      "max_abs_prediction_difference": 1.5120349416974932e-11
+    },
+    {
+      "fold": 2,
+      "max_abs_prediction_difference": 2.0179413695586845e-11
+    },
+    {
+      "fold": 3,
+      "max_abs_prediction_difference": 1.4495071809506044e-11
+    }
+  ],
+  "last_development_measurement": "2016-02-29 23:00:00"
+}

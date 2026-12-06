@@ -1,0 +1,5 @@
+measure,eligible,accuracy,reliability,both,accuracy_only,reliability_only,neither
+event_hours,722,587,611,577,10,34,101
+non_event_hours,7706,597,667,499,98,168,6941
+exact_onsets,78,32,36,30,2,6,40
+episodes_warned_in_advance,78,46,52,46,0,6,26

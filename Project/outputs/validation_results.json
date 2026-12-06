@@ -1,0 +1,44 @@
+{
+  "all_passed": true,
+  "check_count": 19,
+  "checks": {
+    "complete_hourly_grid": true,
+    "unique_station_timestamp": true,
+    "raw_missing_pm25_preserved": true,
+    "exactly_40_features_for_3_stations": true,
+    "inactive_target_not_in_predictors": true,
+    "lag24_matches_previous_day": true,
+    "missing_flags_match_nas": true,
+    "median_fitted_on_training_only": true,
+    "all_transformed_inputs_finite": true,
+    "standardized_value_columns_centered": true,
+    "training_targets_observed": true,
+    "training_targets_before_calibration": true,
+    "predictions_finite": true,
+    "saved_model_predictions_identical": true,
+    "test_not_fitted_or_scored": true,
+    "fitting_targets_stay_in_block": true,
+    "calibration_targets_stay_in_block": true,
+    "selection_targets_stay_in_block": true,
+    "test_targets_stay_in_block": true
+  },
+  "smoke_selected_stations": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling"
+  ],
+  "smoke_target": "Dongsi",
+  "smoke_alpha": 1.0,
+  "training_rows": 8556,
+  "training_missing_target_rows_excluded": 174,
+  "features": 40,
+  "transformed_shape": [
+    8556,
+    40
+  ],
+  "calibration_predictions_checked": 48,
+  "missing_predictor_cells_imputed_in_smoke_training": 1848,
+  "total_numeric_predictor_cells_in_smoke_training": 154008,
+  "model_sha256": "b8cc7b6512948b5624f9de1b80f4f4fe56804fd308016437488e68246841d31c",
+  "scope": "One unscored smoke model. No hyperparameter tuning, 220-network search, warning calibration, final test scoring, or bootstrap performed."
+}

@@ -4,7 +4,7 @@
 
 A STATS 402 Interdisciplinary Data Analysis project on choosing a small set of live air-quality monitors while preserving useful forecasts and pollution warnings across locations.
 
-**Status:** Proposal and implementation planning. This repository currently documents the study design; implementation, reproducible experiment commands, and results will be added as the project progresses. No experimental performance claims are made at this stage.
+**Milestone 3 is complete.** The held-out evaluation covers March 2016–February 2017. See the [reproduction instructions](Project/README.md) and [ACM report source](Project/report/milestone3.tex).
 
 **Repository:** [SeanWan514/pm25-sensor-selection](https://github.com/SeanWan514/pm25-sensor-selection)
 
@@ -49,7 +49,7 @@ The core experiment uses PM₂.₅ and calendar features. Data preparation will 
 
 [EPA AirData](https://aqs.epa.gov/aqsweb/airdata/download_files.html) and the [OpenAQ archive](https://docs.openaq.org/aws/about) are contingency sources. Substitution would require checking overlapping years, hourly coverage, instrument comparability, provider licenses, and co-located duplicates. They are not additional required datasets.
 
-## Planned experimental protocol
+## Prespecified experimental protocol
 
 ### Chronological partitions
 
@@ -109,24 +109,7 @@ Week 1 covers preparation. The six-week implementation period runs from **Week 2
 
 ## Repository maintenance and reproducibility
 
-We will maintain this repository throughout the project and upload code and documentation as they become available. Planned deliverables include:
-
-- Data acquisition and preprocessing code, with source and license attribution.
-- Explicit temporal split definitions, feature settings, random seeds, and model configurations.
-- Scripts for forecasting, calibration, network selection, evaluation, and uncertainty analysis.
-- Reproducible environment specifications and executable instructions.
-- Generated result summaries, figures, and documented limitations.
-
-Analysis decisions will be recorded before final test evaluation, and changes to the protocol will be documented. Raw-data provenance and download instructions will be retained so that the analysis can be reproduced from the original sources.
-
-To obtain the repository:
-
-```bash
-git clone https://github.com/SeanWan514/pm25-sensor-selection.git
-cd pm25-sensor-selection
-```
-
-The planned analysis stack is Python, pandas, NumPy, and scikit-learn. Training commands and dependency versions will be added with the implementation.
+The [Project README](Project/README.md) gives the Python 3.12 setup, full analysis command, and file locations. The included UCI archive is the starting point for the run. The analysis writes development and held-out results under [`Project/runs/`](Project/runs/). The [editable ACM manuscript and its assets](Project/report/) compile separately in Overleaf.
 
 ## Interpretation limits
 

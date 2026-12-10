@@ -1,0 +1,36 @@
+{
+  "analysis": "Geographic follow-up on the historical test year used in Milestone 3",
+  "coordinates": "data/metadata/station_coordinates.csv",
+  "coordinate_sources": [
+    "10.3390/su14095104 (Table 1)",
+    "10.5194/acp-22-11089-2022 (Table S1)"
+  ],
+  "coordinates_sha256": "ac092e2776c934a1858ca8a392e16d0673a62a1e4658c724df1797be39480566",
+  "development_freeze_sha256": "befa0c159974dde411d15ae302a47e6a1d10423986a56990bc778ad94bce4537",
+  "selection_rule": "Minimize maximum, then mean, nearest-live-site distance over all 12 targets.",
+  "earth_radius_km": 6371.0088,
+  "distance_tie_decimals": 9,
+  "candidate_count": 220,
+  "tied_networks": [
+    "Changping+Guanyuan+Huairou",
+    "Changping+Guanyuan+Shunyi",
+    "Dingling+Guanyuan+Huairou",
+    "Dingling+Guanyuan+Shunyi"
+  ],
+  "ridge_alpha": 100.0,
+  "fitting": [
+    "2013-03-01",
+    "2014-03-01"
+  ],
+  "calibration": [
+    "2014-03-01",
+    "2015-03-01"
+  ],
+  "test": [
+    "2016-03-01",
+    "2017-03-01"
+  ],
+  "test_origins": 8754,
+  "observed_station_hours": 102681,
+  "annual_fpr_benchmark": 0.1
+}

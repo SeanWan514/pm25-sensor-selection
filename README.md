@@ -1,126 +1,48 @@
-# Sensor Selection for Sparse PM₂.₅ Monitoring
+# Choosing Three Beijing Stations for Six-Hour PM₂.₅ Warnings
 
-## Balancing Forecast Accuracy and Warning Reliability
+Sean Wan and Christine Herbst · STATS 402 Interdisciplinary Data Analysis · Duke Kunshan University
 
-A STATS 402 Interdisciplinary Data Analysis project on choosing a small set of live air-quality monitors while preserving useful forecasts and pollution warnings across locations.
+We compare two ways to choose three live air-quality feeds for six-hour forecasts at 12 Beijing stations. The accuracy rule minimizes mean absolute error. The reliability rule prioritizes the station with the lowest warning recall, subject to limits on error and false positives. Both rules use the same ridge forecast and the same three-feed budget.
 
-**Milestone 3 is complete.** The held-out evaluation covers March 2016–February 2017. See the [reproduction instructions](Project/README.md) and [ACM report source](Project/report/milestone3.tex).
+Read the [statement of significance and novelty](SIGNIFICANCE_AND_NOVELTY.md) and the [experiment and output guide](Project/README.md).
 
-**Repository:** [SeanWan514/pm25-sensor-selection](https://github.com/SeanWan514/pm25-sensor-selection)
+## Run the analysis
 
-## Research motivation
+Use Python 3.12. The release was verified on macOS arm64 with Python 3.12.7 and the [pinned dependencies](Project/requirements.txt). The analysis runs on a CPU. The original station archive is included.
 
-In this **Data + X** project, **X is environmental monitoring**: designing air-quality monitoring networks that support warnings about unusually high pollution. Limited monitoring capacity creates a practical question: which stations should provide live readings, and how reliably can forecasts serve the other locations?
+```sh
+git clone https://github.com/SeanWan514/pm25-sensor-selection.git
+cd pm25-sensor-selection/Project
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python src/milestone3.py
+.venv/bin/python src/ms3_robustness.py
+.venv/bin/python src/geographic_benchmark.py
+.venv/bin/python src/verify_development.py
+```
 
-Low average forecast error can conceal poor warning performance at individual stations. We will compare networks chosen for average accuracy with networks chosen to improve the lowest station-level detection rate, under explicit limits on false positives and accuracy loss.
+If you already have the repository or download it as a ZIP, start in its `Project/` folder. The first analysis command rebuilds the hourly panel from the raw archive, runs the data checks, selects networks and scores the frozen models. The next two commands write the supplemental results. The last command checks the two selected networks against 24 direct network–target refits. On the verification Mac, the four commands took about two minutes after dependency installation.
 
-The data-science contribution combines supervised time-series forecasting, exhaustive sensor selection, and uncertainty analysis. Our focus is the empirical trade-off between accuracy and warning reliability, rather than a claim to a new forecasting algorithm.
-
-## Research questions
-
-1. Do networks selected for low average forecast error also detect high-pollution hours reliably at every station?
-2. Can maximizing minimum station-level recall improve the weakest warnings within a 5% allowance for mean absolute error and a common false-positive cap?
-3. Do performance differences between the selected networks persist in a later held-out year and across seasons?
-
-## Study setting and scope
-
-We simulate retaining live PM₂.₅ measurements at **three of 12 Beijing stations** and forecasting concentrations **six hours ahead at all 12 stations**. Historical labels from every target station are available for development. At prediction time, only the selected stations supply current and lagged measurements.
-
-This setting studies sparse live monitoring after historical calibration. It does not evaluate transfer to entirely unseen locations without historical training labels.
-
-| Design choice | Planned specification |
+| Location | Contents |
 | --- | --- |
-| Live monitoring budget | Three stations |
-| Forecast targets | All 12 historically observed stations |
-| Pollutant and horizon | PM₂.₅, six hours ahead |
-| Candidate networks | All 220 three-station subsets |
-| Main model | One ridge-regression forecast per target station and candidate network |
-| Inputs | Selected stations' readings at lags 0, 1, 3, 6, 12, and 24 hours; missingness indicators; cyclic hour and month features |
-| Core comparison | Average-error selection versus selection for minimum station-level recall |
-| Compute | CPU-based; GPU availability is not required |
+| [Project/src](Project/src/) | Preparation, model selection, holdout scoring and follow-up scripts |
+| [Project/config.json](Project/config.json) and [Project/design.json](Project/design.json) | Forecast horizon, lag features, year boundaries, selection limits, random seed and bootstrap settings |
+| [Project/data](Project/data/) | Original UCI station archive, derived hourly panels and published station coordinates |
+| [Project/runs](Project/runs/) | Development scores, frozen models, held-out forecasts and supplemental tables |
+| [Project/history](Project/history/) | Proposal and earlier milestone reports |
 
-Additional cities, pollutants, forecast horizons, and deep-learning architectures are outside the required experiment.
+## Main result
 
-## Data
+On the March 2016–February 2017 test year, the reliability network raised minimum station recall from 81.30% to 84.63%, a gain of 3.32 percentage points using the unrounded values. Mean absolute error rose 2.55% and maximum station false-positive rate reached 10.04%. The 95% paired interval for the recall gain reaches zero. Between the two selected networks, the accuracy network met the 10% annual cap at every station.
 
-The primary source is the [UCI Beijing Multi-Site Air Quality dataset](https://doi.org/10.24432/C5RK5G), distributed under **CC BY 4.0**. The catalogue describes 420,768 station-hour records from 12 stations between March 1, 2013 and February 28, 2017. Records include timestamps, station identifiers, six pollutant measurements, and six meteorological variables. Missing values are recorded as `NA`; PM₂.₅ concentrations are measured in µg/m³.
+See the [annual results](Project/runs/final_test/test_baselines.csv), [uncertainty and calibration checks](Project/runs/ms3_robustness/) and [geographic comparison](Project/runs/geographic_benchmark/).
 
-The core experiment uses PM₂.₅ and calendar features. Data preparation will check timestamp alignment, duplicate records, missingness, units, and high-pollution counts. Missing targets will remain unfilled and will be excluded from scoring. At each target station, methods will be evaluated on the same observed outcomes.
+## Data and limitations
 
-[EPA AirData](https://aqs.epa.gov/aqsweb/airdata/download_files.html) and the [OpenAQ archive](https://docs.openaq.org/aws/about) are contingency sources. Substitution would require checking overlapping years, hourly coverage, instrument comparability, provider licenses, and co-located duplicates. They are not additional required datasets.
+The [UCI Beijing Multi-Site Air Quality dataset](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) has 420,768 station-hour records from March 2013 through February 2017. Song Chen provided the dataset under CC BY 4.0. The primary models use PM₂.₅ in µg/m³ and calendar features. The geographic comparison uses the [coordinate sources](Project/README.md#geographic-comparison) listed in the output guide.
 
-## Prespecified experimental protocol
+The forecasts use historical calibration at all 12 target stations. The held-out year represents one historical period in one city. The high-hour definition measures extremes relative to each station's fitting-year observations. Operational or health decisions require independent validation and thresholds appropriate to the intended use. The annual false-positive constraint applies during network selection. Rates can differ in a later year and across seasons.
 
-### Chronological partitions
+## Contributions and assistance
 
-The following dates refer to dataset time, independently of the course-week schedule below. Each partition spans a full seasonal cycle.
-
-| Purpose | Dataset interval |
-| --- | --- |
-| Model fitting and internal forward validation | March 2013–February 2014 |
-| Warning-threshold calibration | March 2014–February 2015 |
-| Network selection | March 2015–February 2016 |
-| Final held-out evaluation | March 2016–February 2017 |
-
-Forecast origins whose six-hour targets cross a partition boundary will be excluded from the earlier partition. Imputation, scaling, and regularization selection will use the appropriate training folds only. We will avoid future-aware interpolation and inputs from inactive stations.
-
-### Warning definition
-
-A high-pollution hour at each station is an observed concentration above that station's fitting-period **90th percentile**. For each network and target station, the warning threshold is the calibration-period 90th percentile of predicted concentrations among non-event hours; warnings are issued strictly above that threshold.
-
-This targets a **10% calibration false-positive rate**. Later false-positive rates will be measured, and any violations will be reported. Station-relative percentiles describe local concentration extremes; they are not regulatory or medical safety limits.
-
-### Selection objectives
-
-For each network, we will calculate:
-
-- **Mean MAE:** the unweighted mean of the 12 station-specific mean absolute errors.
-- **Minimum recall:** the lowest station-specific fraction of high-pollution hours receiving warnings.
-- **Maximum FPR:** the highest station-specific fraction of non-event hours receiving warnings.
-
-Both primary selection rules use networks whose **maximum selection-period FPR is at most 10%**:
-
-1. **Accuracy-oriented selection:** choose the feasible network with the lowest mean MAE.
-2. **Reliability-oriented selection:** choose the feasible network with the highest minimum recall, allowing at most **5% greater mean MAE** than the accuracy-oriented choice.
-
-The cap and allowance are prespecified operating choices. Ties will be resolved by lower mean MAE and then a fixed station ordering. If no network satisfies the FPR cap, we will report infeasibility and the full trade-off without relaxing the cap after examining test results.
-
-Comparators will include the unconstrained MAE-optimal network, 20 random triples fixed in advance, a historical hour-of-day/month climatology, and a 12-station model as an information-rich reference.
-
-### Evaluation and uncertainty
-
-Models, warning thresholds, selected networks, and evaluation rules will be frozen before final test evaluation. We will report aggregate and station-level errors, recall, false-positive rates, event counts, and seasonal summaries.
-
-For dependence-aware uncertainty analysis, we plan to adapt the moving-block bootstrap: resample seven-day blocks within seasons, use identical time blocks across methods and stations, and calculate approximate paired 95% intervals from 1,000 replicates. Sensitivity checks will use one- and fourteen-day blocks. These intervals are conditional on the fitted models and selections; they do not provide a general validity guarantee under distribution shift.
-
-## Course schedule
-
-Week 1 covers preparation. The six-week implementation period runs from **Week 2 through Week 7**, with approximately **10 combined person-hours per week**, totaling **60 implementation hours** including analysis, writing, and presentation.
-
-| Course week | Milestone |
-| --- | --- |
-| Week 1 — preparation | Set the topic, review literature, prepare the proposal, establish the repository, and outline the analysis protocol. |
-| Week 2 | Acquire and audit data, conduct preliminary analysis, and freeze temporal splits and evaluation rules. |
-| Week 3 | Build features, validate ridge regularization, fit candidate networks, and calibrate warnings. |
-| Week 4 | Apply selection objectives and baselines, assess feasibility and trade-offs, and freeze models and test-evaluation code. |
-| Week 5 | Evaluate the held-out year and calculate station-level and seasonal results and paired uncertainty intervals. |
-| Week 6 | Complete prespecified sensitivity checks, interpret limitations, finalize figures and tables, and draft the report. |
-| Week 7 | Finalize the report and presentation, verify reproducibility, and upload code, configurations, and result summaries. |
-
-## Repository maintenance and reproducibility
-
-The [Project README](Project/README.md) gives the Python 3.12 setup, full analysis command, and file locations. The included UCI archive is the starting point for the run. The analysis writes development and held-out results under [`Project/runs/`](Project/runs/). The [editable ACM manuscript and its assets](Project/report/) compile separately in Overleaf.
-
-## Interpretation limits
-
-The study uses one city, one historical period, and one main forecasting family. Missingness, nonlinear relationships, temporal drift, and selection overfitting may affect the findings. Equal weighting of monitoring stations does not establish demographic or population-level fairness. A retrospective improvement in warning metrics would not demonstrate health benefits or readiness for operational deployment. Null findings and infeasible constraints will be reported alongside positive results.
-
-## Selected references
-
-- Chen, S. (2017). *Beijing Multi-Site Air Quality*. UCI Machine Learning Repository. [Dataset and DOI](https://doi.org/10.24432/C5RK5G).
-- Hoerl, A. E., and Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics*, 12(1), 55–67. [DOI](https://doi.org/10.1080/00401706.1970.10488634).
-- Krause, A., Singh, A., and Guestrin, C. (2008). Near-optimal sensor placements in Gaussian processes: Theory, efficient algorithms and empirical studies. *Journal of Machine Learning Research*, 9, 235–284. [Paper](https://jmlr.org/papers/v9/krause08a.html).
-- Kelp, M. M., et al. (2023). Data-driven placement of PM2.5 air quality sensors in the United States: An approach to target urban environmental injustice. *GeoHealth*, 7(9), e2023GH000834. [DOI](https://doi.org/10.1029/2023GH000834).
-- Alvarado-Alcon, F.-J., et al. (2026). Citywide air quality forecasting over sparse sensor networks: Cross-location generalization and deep learning reliability under missing data. *Journal of Sensor and Actuator Networks*, 15(4), 52. [DOI](https://doi.org/10.3390/jsan15040052).
-- Tashman, L. J. (2000). Out-of-sample tests of forecasting accuracy: An analysis and review. *International Journal of Forecasting*, 16(4), 437–450. [DOI](https://doi.org/10.1016/S0169-2070(00)00065-0).
-- Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. *The Annals of Statistics*, 17(3), 1217–1241. [DOI](https://doi.org/10.1214/aos/1176347265).
+Christine Herbst implemented the original pipeline. Sean Wan coordinated analysis review and submission preparation. OpenAI Codex assisted with the supplemental analyses and their verification, the release documentation and drafting the significance and novelty statement. The [Milestone 3 source](Project/report/milestone3.tex) documents earlier assistance.

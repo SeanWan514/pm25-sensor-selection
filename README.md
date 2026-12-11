@@ -26,7 +26,7 @@ The first panel shows where all 12 stations sit across the wider area. Its stree
 
 </details>
 
-🚀 [Quick start](#quick-start) · 📊 [Results](#held-out-results) · 🔬 [Study design](#study-design) · 📁 [Repository map](#repository-map) · 🧾 [Reproduction guide](docs/reproduction.md)
+🚀 [Quick start](#quick-start) · 📊 [Results](#held-out-results) · 🔬 [Study design](#study-design) · 📁 [Repository map](#repository-map) · 🧾 [Reproduction guide](docs/reproduction.md) · ✍️ [Significance and novelty](SIGNIFICANCE_AND_NOVELTY.md)
 
 ## The monitoring problem
 

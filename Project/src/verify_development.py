@@ -12,6 +12,7 @@ from milestone1 import make_features, make_pipeline
 
 
 def verify(development, panel):
+    """Reproduce the selected-network fits directly and return the number checked."""
     freeze = read_json(development / "freeze.json")
     cfg = freeze["protocol"]
     pm = load_panel(panel, cfg)
@@ -62,12 +63,16 @@ def verify(development, panel):
     print(f"Verified {n_checks} network-target refits against the original pipeline.")
     print(f"Largest selection prediction discrepancy: {max_prediction_diff:.3g} µg/m³.")
     print("All methods use the same observed outcomes and event counts at each target station.")
+    return n_checks
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--development", type=Path, default=ROOT / "runs/development")
     parser.add_argument("--panel", type=Path, default=PANEL)
+    parser.add_argument("--expected-refits", type=int, help="Fail unless this many refits agree.")
     args = parser.parse_args()
     with threadpool_limits(limits=1, user_api="blas"):
-        verify(args.development, args.panel)
+        count = verify(args.development, args.panel)
+    if args.expected_refits is not None and count != args.expected_refits:
+        raise SystemExit(f"Expected {args.expected_refits} refits, verified {count}.")

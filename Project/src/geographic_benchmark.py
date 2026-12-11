@@ -25,7 +25,10 @@ DISTANCE_DECIMALS = 9
 
 
 def rank_by_coverage(groups: dict[str, tuple[str, ...]]) -> pd.DataFrame:
-    """Rank triples by worst distance to a live site, then by mean distance."""
+    """Rank triples by worst distance to a live site, then by mean distance.
+
+    Flag every network sharing the best rounded maximum and mean distances.
+    """
     coordinates = pd.read_csv(COORDINATES).set_index("station", verify_integrity=True)
     if set(coordinates.index) != set(STATIONS):
         raise ValueError("Expected coordinates for all 12 monitoring stations.")

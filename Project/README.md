@@ -1,6 +1,6 @@
 # Experiment and output guide
 
-The [root README](../README.md#run-the-analysis) gives the setup and commands. Run the commands from this directory. The included UCI archive is the only raw time-series input required, and the geographic comparison uses the included coordinates.
+The [root README](../README.md#verify-the-submission) gives the setup and commands. Run the commands from this directory. The included UCI archive is the only raw time-series input required, and the geographic comparison uses the included coordinates.
 
 ## Primary experiment
 
@@ -21,6 +21,7 @@ The year boundaries are defined in [config.json](config.json). Each interval sta
 
 | Command | What it produces |
 | --- | --- |
+| `python src/verify_submission.py` | Rebuilds the experiment in a temporary directory and compares 26 regenerated files with the published results. |
 | `python src/milestone3.py` | Calls [milestone1.py](src/milestone1.py) for preprocessing and [milestone2.py](src/milestone2.py) for fitting, calibration and selection. Scores the frozen networks and baselines with [evaluate_holdout.py](src/evaluate_holdout.py) and checks station and episode counts with [holdout_diagnostics.py](src/holdout_diagnostics.py). |
 | `python src/ms3_robustness.py` | Retrospective matched false-alarm counts, the joint seven-day paired bootstrap and seasonal warning calibration. The [robustness guide](runs/ms3_robustness/README.md) explains each analysis and its output. |
 | `python src/geographic_benchmark.py` | Ranks all triples by distance and scores all ties with the same forecasting pipeline. See the output files below. |

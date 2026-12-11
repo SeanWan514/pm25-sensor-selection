@@ -25,7 +25,10 @@ PRIOR_HOURS = {"unpooled": 0, "168": 168, "720": 720, "annual": np.inf}
 
 
 def budget_cutoff(negative_scores, budget):
-    """Use a strict greater-than cutoff with at most budget false positives."""
+    """Use a strict greater-than cutoff with at most budget false positives.
+
+    Tied scores at the cutoff can leave some of the budget unused.
+    """
     if not len(negative_scores) or not 0 <= budget <= len(negative_scores):
         raise ValueError("A matched budget needs observed non-events and a valid count.")
     boundary = len(negative_scores) - budget - 1

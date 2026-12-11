@@ -130,6 +130,7 @@ def run(panel, out):
     triples = selection.loc[list(groups)].reset_index()
     if not np.isfinite(triples[METRICS]).all().all():
         raise ValueError("An annual selection metric is undefined. Check station event availability.")
+    # Both choices obey the annual FPR cap. The reliability rule also limits excess MAE.
     choices = choose(triples, cfg["warning_fpr_cap"], cfg["mae_allowance"])
     roles = {k: choices[k] for k in ["accuracy", "reliability", "unconstrained"]}
     roles.update({"all_12": ALL, "climatology": CLIMATE})

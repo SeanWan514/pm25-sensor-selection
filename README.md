@@ -15,7 +15,16 @@
 
 [![Side-by-side satellite maps of Beijing highlight Dingling in the accuracy network and Shunyi in the reliability network. Dongsi and Gucheng are live in both.](docs/figures/beijing-network-comparison.png)](docs/figures/beijing-network-comparison.png)
 
-🗺️ **One station changes.** Both networks keep **Dongsi** and **Gucheng** live. The accuracy rule adds **Dingling** and the reliability rule adds **Shunyi**. All 12 stations remain forecast targets. [Detailed map of all 12 sites](docs/figures/beijing-station-networks.png)
+🗺️ **One station changes.** Both networks keep **Dongsi** and **Gucheng** live. The accuracy rule adds **Dingling** and the reliability rule adds **Shunyi**. All 12 stations remain forecast targets.
+
+<details>
+<summary>🗺️ Regional overview and central Beijing close-up</summary>
+
+The first panel shows where all 12 stations sit across the wider area. Its street-map inset labels the eight stations clustered in central Beijing.
+
+[![Regional satellite view of all Beijing monitoring stations with a closer street-map view of the eight central stations.](docs/figures/beijing-station-networks.png)](docs/figures/beijing-station-networks.png)
+
+</details>
 
 🚀 [Quick start](#quick-start) · 📊 [Results](#held-out-results) · 🔬 [Study design](#study-design) · 📁 [Repository map](#repository-map) · 🧾 [Reproduction guide](docs/reproduction.md)
 

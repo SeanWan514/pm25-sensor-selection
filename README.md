@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>Balancing forecast accuracy and warning reliability across Beijing</strong><br>
-  Sean Wan and Christine Herbst · STATS 402 Interdisciplinary Data Analysis · Duke Kunshan University
+  Sean Wan & Christine Herbst · STATS 402 Interdisciplinary Data Analysis · Duke Kunshan University
 </p>
 
 <p align="center">

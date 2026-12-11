@@ -1,12 +1,12 @@
 # Milestone 3 robustness checks
 
-Run from `Project/` with the [project environment](../../README.md). The supplement uses the archived hourly panel, development freeze, and original held-out forecasts.
+Run from the repository root with the [project environment](../../README.md#quick-start). The supplement uses the archived hourly panel, development freeze, and original held-out forecasts.
 
 ```bash
 .venv/bin/python src/ms3_robustness.py
 ```
 
-The script regenerates the selected test forecasts from the saved models, compares them with the archived forecasts, checks the original station scores, and reproduces the original seven-day intervals for the paired differences. The supplement uses the same March 2016–February 2017 test year. Appendix A–C of the [MS3 report](../../report/milestone3.tex) give methods and results.
+The script regenerates the selected test forecasts from the saved models, compares them with the archived forecasts, checks the original station scores, and reproduces the original seven-day intervals for the paired differences. The supplement uses the same March 2016–February 2017 test year. Appendix A–C of the [MS3 report](../../docs/report/milestone3.tex) give methods and results.
 
 ## False-alarm matching
 

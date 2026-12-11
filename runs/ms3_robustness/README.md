@@ -6,7 +6,7 @@ Run from the repository root with the [project environment](../../README.md#quic
 .venv/bin/python src/ms3_robustness.py
 ```
 
-The script regenerates the selected test forecasts from the saved models, compares them with the archived forecasts, checks the original station scores, and reproduces the original seven-day intervals for the paired differences. The supplement uses the same March 2016–February 2017 test year. Appendix A–C of the [MS3 report](../../docs/report/milestone3.tex) give methods and results.
+The script regenerates the selected test forecasts from the saved models, compares them with the archived forecasts, checks the original station scores, and reproduces the original seven-day intervals for the paired differences. The supplement uses the same March 2016–February 2017 test year. Appendix A–C of the [MS3 report (PDF)](../../docs/history/04_Milestone3_Report.pdf) give methods and results.
 
 ## False-alarm matching
 
